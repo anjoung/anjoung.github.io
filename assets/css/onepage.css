@@ -1,0 +1,46 @@
+/* Additions for the one-page layout. Everything else is the site's existing stylesheet. */
+
+html {
+    scroll-padding-top: 80px;
+}
+
+.hero-simple {
+    flex: none;
+    padding-bottom: var(--spacing-lg);
+}
+
+.hero-title {
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Smaller photo variant */
+.photo-small .hero-grid {
+    grid-template-columns: 220px 1fr;
+}
+
+.photo-small .hero-photo {
+    width: 220px;
+    height: 275px;
+}
+
+@media (max-width: 768px) {
+    .photo-small .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-small .hero-photo {
+        width: 180px;
+        height: 225px;
+    }
+}
+
+/* Phones: the bio reads left-aligned, under a left-aligned photo */
+@media (max-width: 768px) {
+    .hero-grid {
+        text-align: left;
+    }
+
+    .photo-small .hero-photo {
+        margin: 0;
+    }
+}

@@ -1,9 +1,32 @@
 # robots.txt for andrewjoung.com
-User-agent: *
+#
+# Search engines, and assistants that fetch a page to answer a question, are welcome.
+# Most crawlers that collect pages to train AI models are asked to stay out,
+# except for the open county data under /county-changes/.
+
+# Shared AI-training preference token
+User-agent: __usage_ai-training
+Allow: /county-changes/
+Disallow: /
+
+# Training crawlers
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Applebot-Extended
+User-agent: MistralAI-Training
+User-agent: Bytespider
+User-agent: DeepseekBot
+Allow: /county-changes/
+Disallow: /
+
+# Google: named here so the shared token above is not read as a Google-Extended refusal
+User-agent: Google-Extended
 Allow: /
 
-# Sitemap location
-Sitemap: https://andrewjoung.com/sitemap.xml
-
-# Disallow preview/staging directories
+# Everyone else
+User-agent: *
 Disallow: /preview2026/
+Allow: /
+
+Sitemap: https://andrewjoung.com/sitemap.xml
+Sitemap: https://andrewjoung.com/county-changes/sitemap.xml
